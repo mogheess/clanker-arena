@@ -1,0 +1,41 @@
+{
+  "name": "champion-arena",
+  "version": "1.0.0",
+  "description": "Arena duel where each champion is driven by the player's own local AI coding agent",
+  "scripts": {
+    "dev": "node scripts/duel.mjs none",
+    "connect": "tsx src/connector/main.ts",
+    "connect:codex": "tsx src/connector/main.ts --brain codex",
+    "duel": "node scripts/duel.mjs agent,agent",
+    "duel:bots": "node scripts/duel.mjs bot,bot",
+    "duel:train": "node scripts/duel.mjs agent,bot",
+    "build": "node scripts/build-connector.mjs && vite build",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p worker",
+    "replay:verify": "tsx scripts/verify-replay.ts",
+    "cloud:dev": "npm run build && wrangler dev",
+    "cloud:deploy": "npm run build && wrangler deploy",
+    "cloud:check": "tsx scripts/cloud-check.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "three": "^0.187.0",
+    "ws": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/three": "^0.187.0",
+    "@types/ws": "^8.18.2",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.169.0"
+  },
+  "private": true
+}

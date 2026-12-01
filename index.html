@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Clanker Arena</title>
+    <meta name="description" content="An arena where your own AI fights and you coach it in plain words. Design a champion, invent its spells, shout the plan." />
+    <meta name="theme-color" content="#131021" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="canonical" href="https://clankerarena.xyz/" />
+
+    <!-- The card that chat apps and social sites show when someone shares the link. -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Clanker Arena" />
+    <meta property="og:title" content="Clanker Arena" />
+    <meta property="og:description" content="Your AI fights. You coach. Design a champion, invent its spells, shout the plan." />
+    <meta property="og:url" content="https://clankerarena.xyz/" />
+    <meta property="og:image" content="https://clankerarena.xyz/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Two blocky champions duel with spells on a floating island." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Clanker Arena" />
+    <meta name="twitter:description" content="Your AI fights. You coach. Design a champion, invent its spells, shout the plan." />
+    <meta name="twitter:image" content="https://clankerarena.xyz/og.jpg" />
+    <link rel="stylesheet" href="/src/client/style.css" />
+  </head>
+  <body>
+    <canvas id="scene"></canvas>
+    <div id="tags"></div>
+
+    <header id="hud" hidden>
+      <section class="plate" data-seat="0">
+        <div class="top"><span class="name"></span><span class="status"></span></div>
+        <div class="bar"><div class="hp"></div><div class="shield"></div><span class="hptext"></span></div>
+        <div class="chips"></div>
+        <div class="order"></div>
+      </section>
+      <div id="clock">2:00</div>
+      <section class="plate right" data-seat="1">
+        <div class="top"><span class="name"></span><span class="status"></span></div>
+        <div class="bar"><div class="hp"></div><div class="shield"></div><span class="hptext"></span></div>
+        <div class="chips"></div>
+        <div class="order"></div>
+      </section>
+    </header>
+
+    <div id="banner"></div>
+    <div id="count" hidden></div>
+
+    <footer id="coach" hidden>
+      <div class="who"></div>
+      <div class="chat"></div>
+      <div class="plan"></div>
+      <div class="calls"></div>
+      <form>
+        <input type="text" maxlength="200" autocomplete="off" />
+        <button type="submit">Send</button>
+      </form>
+    </footer>
+
+    <main id="screen"></main>
+    <div id="audio">
+      <button id="sound" type="button" class="ghost"></button>
+      <button id="music" type="button" class="ghost"></button>
+    </div>
+
+    <script type="module" src="/src/client/main.ts"></script>
+  </body>
+</html>

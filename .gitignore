@@ -1,0 +1,14 @@
+node_modules
+dist
+replays
+spike/results
+.wrangler
+worker/worker-configuration.d.ts
+# Packed from src/connector by scripts/build-connector.mjs on every build.
+public/connect.mjs
+# A connector downloaded by pasting the site's command while standing in this folder.
+clanker-connect.mjs
+# Local editor and assistant settings.
+.claude/
+.DS_Store
+*.log

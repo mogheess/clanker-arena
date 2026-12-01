@@ -1,0 +1,12 @@
+# Sent with every page and file of the hosted site.
+#
+# The policy on the first line is the main defence against someone getting their own script to run
+# in a player's browser: only this site's own script files may run, nothing written into the page,
+# nothing from anywhere else, and the page may talk only to this site.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' wss://clankerarena.xyz wss://www.clankerarena.xyz; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()

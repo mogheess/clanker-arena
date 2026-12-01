@@ -1,0 +1,1048 @@
+:root {
+  --ink: #f4eedf;
+  --soft: #b9b2c9;
+  --night: rgba(19, 16, 33, 0.9);
+  --night-solid: #131021;
+  --raised: rgba(255, 255, 255, 0.06);
+  --line: rgba(255, 255, 255, 0.11);
+  --gold: #efc25a;
+  --gold-deep: #a8781f;
+  --good: #7fdc8a;
+  --bad: #ff8a7a;
+  --display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  font-family: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+  font-size: 16px;
+  color: var(--ink);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0b0d2a;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ---------- buttons and fields ---------- */
+
+button {
+  padding: 11px 20px;
+  font: inherit;
+  font-weight: 700;
+  color: #241a05;
+  background: linear-gradient(#f6d27a, var(--gold));
+  border: 0;
+  border-radius: 10px;
+  box-shadow: 0 3px 0 var(--gold-deep);
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.06);
+}
+
+button:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--gold-deep);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+  filter: none;
+}
+
+button.ghost {
+  color: var(--ink);
+  background: var(--raised);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+/* The menu's AI button says its state in its colour as well as its words. */
+button.ai-on {
+  color: var(--good);
+}
+
+button.ai-off {
+  color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--gold);
+}
+
+button.ghost:active {
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+button.pick {
+  padding: 9px 14px;
+  color: var(--ink);
+  background: var(--raised);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+button.pick.on {
+  color: #241a05;
+  background: var(--gold);
+  box-shadow: none;
+}
+
+button.link {
+  padding: 0;
+  color: var(--gold);
+  background: none;
+  box-shadow: none;
+  font-weight: 600;
+  justify-self: start;
+}
+
+button.big {
+  padding: 15px 30px;
+  font-family: var(--display);
+  font-size: 22px;
+  border-radius: 14px;
+}
+
+button.done {
+  filter: brightness(1.15);
+}
+
+input[type="text"],
+textarea,
+select {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 13px;
+  font: inherit;
+  color: var(--ink);
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  outline: none;
+}
+
+textarea {
+  display: block;
+  resize: vertical;
+}
+
+select {
+  appearance: none;
+  padding-right: 38px;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23b9b2c9' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+
+select option {
+  color: #14101f;
+  background: #f4eedf;
+}
+
+input[type="text"]:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--gold);
+}
+
+input[type="color"] {
+  width: 48px;
+  height: 40px;
+  padding: 0;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* ---------- labels that follow champions ---------- */
+
+#tags {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.tag {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.tag .label {
+  font-size: 15px;
+  font-weight: 800;
+  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.85);
+}
+
+/* The player's own champion wears a marker, so it is never a guess which one to coach. */
+.tag.mine::before {
+  content: "You";
+  display: block;
+  width: max-content;
+  margin: 0 auto 5px;
+  padding: 2px 11px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #2a1c02;
+  background: var(--gold);
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+}
+
+.tag.mine .label {
+  font-size: 17px;
+}
+
+.tag .mini {
+  width: 84px;
+  height: 8px;
+  margin: 4px auto 0;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.tag .mini i {
+  display: block;
+  height: 100%;
+  background: var(--seat);
+}
+
+.bubble {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  max-width: 270px;
+  padding: 9px 14px;
+  background: #fffaf0;
+  color: #1c1430;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+.bubble.on {
+  opacity: 1;
+}
+
+.bubble.reply {
+  background: #23304f;
+  color: #eef4ff;
+}
+
+.float {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-size: 24px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 2px 0 #000, 0 0 12px var(--glow, #fff);
+  animation: rise 0.95s ease-out forwards;
+}
+
+@keyframes rise {
+  to {
+    transform: translate(-50%, -260%);
+    opacity: 0;
+  }
+}
+
+/* ---------- fight interface ---------- */
+
+#hud {
+  position: fixed;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 460px) auto minmax(0, 460px);
+  justify-content: space-between;
+  align-items: start;
+  gap: 14px;
+  pointer-events: none;
+}
+
+.plate {
+  padding: 14px 16px;
+  background: var(--night);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.plate .top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.plate.right .top {
+  flex-direction: row-reverse;
+}
+
+.plate .name {
+  font-family: var(--display);
+  font-size: 24px;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--seat) 55%, white);
+}
+
+.plate.mine {
+  border-color: var(--gold);
+}
+
+.plate.mine .name::after {
+  content: "You";
+  margin: 0 10px;
+  padding: 2px 10px;
+  font-family: ui-rounded, "SF Pro Rounded", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  vertical-align: middle;
+  color: #2a1c02;
+  background: var(--gold);
+  border-radius: 999px;
+}
+
+.plate .status {
+  font-size: 14px;
+  color: var(--soft);
+}
+
+.bar {
+  position: relative;
+  height: 20px;
+  margin: 9px 0 10px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.bar .hp {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 100%;
+  background: linear-gradient(#8fe07f, #49b356);
+  transition: width 0.15s linear;
+}
+
+.bar .hp.low {
+  background: linear-gradient(#ff8f73, #dc4638);
+}
+
+.bar .shield {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: rgba(190, 236, 255, 0.75);
+  transition: width 0.15s linear;
+}
+
+.plate.right .bar .hp,
+.plate.right .bar .shield {
+  inset: 0 0 0 auto;
+}
+
+.bar .hptext {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 800;
+  text-shadow: 0 1px 2px #000;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.plate.right .chips {
+  justify-content: flex-end;
+}
+
+.chip {
+  position: relative;
+  padding: 4px 9px;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--on, #14101f);
+  background: var(--spell);
+  border-radius: 8px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.chip i {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  background: rgba(12, 9, 24, 0.78);
+}
+
+.chip span {
+  position: relative;
+}
+
+.chip:not(.ready) span {
+  color: var(--soft);
+}
+
+.order {
+  min-height: 20px;
+  margin-top: 9px;
+  font-size: 15px;
+  color: var(--soft);
+}
+
+.plate.right .order {
+  text-align: right;
+}
+
+.order.bad {
+  color: #ffb98a;
+}
+
+#clock {
+  padding: 8px 18px;
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: var(--night);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+#banner {
+  position: fixed;
+  top: 28%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--display);
+  font-size: clamp(24px, 4vw, 44px);
+  font-weight: 700;
+  text-shadow: 0 3px 14px rgba(0, 0, 0, 0.8);
+  opacity: 0;
+  transition: opacity 0.5s;
+  pointer-events: none;
+}
+
+#banner.on {
+  opacity: 1;
+}
+
+#count {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--display);
+  font-size: 180px;
+  font-weight: 700;
+  text-shadow: 0 8px 40px rgba(0, 0, 0, 0.7), 0 0 60px var(--gold);
+  pointer-events: none;
+}
+
+#count.wait {
+  font-size: clamp(28px, 5vw, 56px);
+}
+
+#coach {
+  position: fixed;
+  left: 50%;
+  bottom: 14px;
+  width: min(720px, calc(100vw - 28px));
+  transform: translateX(-50%);
+  padding: 14px;
+  background: var(--night);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+#coach .who {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+#coach .chat:not(:empty) {
+  margin-bottom: 10px;
+}
+
+#coach .line {
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+/* Where the champion put what the coach said: into the plan, or done once. */
+#coach .line .filed {
+  margin-left: 10px;
+  padding: 1px 9px;
+  font-size: 14px;
+  color: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+#coach .line.mine {
+  color: var(--soft);
+}
+
+#coach .plan:not(:empty) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+#coach .plan:not(:empty)::before {
+  content: "Plan";
+  align-self: center;
+  color: var(--soft);
+}
+
+#coach .standing {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  padding: 5px 6px 5px 12px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+
+#coach .standing span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#coach .standing .drop {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  line-height: 1;
+  font-size: 18px;
+  color: var(--soft);
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: none;
+}
+
+#coach .standing .drop:hover {
+  color: inherit;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+#coach .calls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--soft);
+}
+
+button.call {
+  padding: 9px 14px;
+  color: var(--ink);
+  background: rgba(239, 194, 90, 0.16);
+  box-shadow: inset 0 0 0 1px rgba(239, 194, 90, 0.55);
+}
+
+#coach form {
+  display: flex;
+  gap: 8px;
+}
+
+/* ---------- screens ---------- */
+
+#screen {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow-y: auto;
+  scrollbar-width: none;
+  background: rgba(10, 8, 24, 0.55);
+}
+
+#screen::-webkit-scrollbar {
+  display: none;
+}
+
+#screen:empty {
+  display: none;
+}
+
+.sheet {
+  width: min(640px, 100%);
+  padding: 24px;
+  background: rgba(19, 16, 33, 0.96);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+}
+
+.sheet.small {
+  width: min(460px, 100%);
+}
+
+.sheet h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 30px;
+  font-weight: 700;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.stack {
+  display: grid;
+  /* The column may shrink below its content, so a long command never pushes the panel wider. */
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-content: start;
+}
+
+.grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.note {
+  padding: 12px 14px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+  line-height: 1.45;
+}
+
+.note.bad {
+  color: var(--bad);
+}
+
+.note.good {
+  color: var(--good);
+}
+
+.note.working::after {
+  content: "";
+  display: inline-block;
+  width: 1.2em;
+  text-align: left;
+  animation: dots 1.2s steps(4) infinite;
+}
+
+@keyframes dots {
+  0% { content: ""; }
+  25% { content: "."; }
+  50% { content: ".."; }
+  75% { content: "..."; }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  background: var(--raised);
+  border-radius: 12px;
+  line-height: 1.4;
+}
+
+/* The connect command wraps so that every character of it can be read before it is run. */
+code.command.whole {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: visible;
+  line-height: 1.5;
+}
+
+code.command {
+  display: block;
+  padding: 11px 13px;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: rgba(0, 0, 0, 0.45);
+  border-radius: 10px;
+  user-select: all;
+}
+
+.connect {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  padding: 14px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 14px;
+}
+
+.connect ul {
+  margin: 0;
+  padding-left: 20px;
+  line-height: 1.5;
+  color: var(--soft);
+}
+
+.result {
+  font-family: var(--display);
+  font-size: 38px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* ---------- home ---------- */
+
+#screen.open {
+  place-items: stretch;
+  padding: 0;
+  background: radial-gradient(ellipse at 50% 45%, rgba(10, 8, 24, 0.15), rgba(10, 8, 24, 0.7));
+}
+
+.home {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  justify-items: center;
+  min-height: 100%;
+  padding: 22px;
+}
+
+.home-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.home h1 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(24px, 3.4vw, 36px);
+  font-weight: 700;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.7);
+}
+
+.home-hero {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 10px;
+}
+
+.home-hero canvas {
+  height: min(52vh, 520px);
+  aspect-ratio: 3 / 4;
+  display: block;
+}
+
+.nameplate {
+  font-family: var(--display);
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 700;
+  line-height: 1;
+  color: color-mix(in srgb, var(--seat) 55%, white);
+  text-shadow: 0 3px 18px rgba(0, 0, 0, 0.8);
+}
+
+.home-play {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding-bottom: 14px;
+}
+
+.home-play .row {
+  justify-content: center;
+}
+
+/* ---------- lobby ---------- */
+
+.seat {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  background: var(--raised);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.seat .title {
+  font-family: var(--display);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: color-mix(in srgb, var(--seat) 55%, white);
+}
+
+.seat .state {
+  color: var(--soft);
+}
+
+.seat .state.ok {
+  color: var(--good);
+}
+
+.seat select {
+  width: auto;
+}
+
+/* ---------- champion workshop ---------- */
+
+.sheet.workshop {
+  display: grid;
+  grid-template-columns: 290px minmax(0, 1fr);
+  gap: 22px;
+  width: min(900px, 100%);
+  align-items: start;
+}
+
+.sheet.workshop > * {
+  min-width: 0;
+}
+
+.row > .grow {
+  flex: 1 1 0;
+}
+
+.workshop canvas {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  display: block;
+  background: radial-gradient(ellipse at 50% 80%, #3a2b63, #171230 70%);
+  border-radius: 16px;
+}
+
+.workshop .stage {
+  display: grid;
+  gap: 12px;
+  justify-items: center;
+}
+
+.workshop .nameplate {
+  font-size: 34px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.spell {
+  display: grid;
+  gap: 8px;
+  padding: 9px 12px;
+  background: var(--raised);
+  border-radius: 12px;
+}
+
+.spell i {
+  width: 14px;
+  height: 14px;
+  background: var(--spell);
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.spell .name {
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.over {
+  color: var(--bad);
+}
+
+.spell .cost,
+.spell .what {
+  color: var(--soft);
+}
+
+.spell button {
+  padding: 7px 12px;
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 860px) {
+  #hud {
+    top: 8px;
+    left: 8px;
+    right: 8px;
+    gap: 8px;
+  }
+
+  .plate {
+    padding: 10px 12px;
+    border-radius: 12px;
+  }
+
+  .plate .name {
+    font-size: 19px;
+  }
+
+  .plate .status,
+  .plate .order {
+    display: none;
+  }
+
+  /* Spell names do not fit: show each spell as a block that drains while it recharges. */
+  .chip {
+    flex: 1 1 0;
+    height: 12px;
+    padding: 0;
+  }
+
+  .chip span {
+    display: none;
+  }
+
+  #clock {
+    padding: 6px 10px;
+    font-size: 22px;
+  }
+
+  .sheet {
+    padding: 18px;
+  }
+
+  .sheet.workshop {
+    grid-template-columns: 1fr;
+  }
+
+  .workshop .stage {
+    width: 150px;
+    margin: 0 auto;
+  }
+
+  .home-hero canvas {
+    height: 40vh;
+  }
+
+  button.big {
+    padding: 13px 20px;
+    font-size: 19px;
+  }
+
+  #coach {
+    bottom: 8px;
+    padding: 10px;
+  }
+}
+
+/* Over the bright island, quiet buttons need a darker backing to stay readable. */
+.home button.ghost {
+  background: rgba(19, 16, 33, 0.78);
+}
+
+/* The label over a power rune: says what walking onto it gives. */
+.rune-tag {
+  position: absolute;
+  transform: translate(-50%, -100%);
+  padding: 5px 12px;
+  font-size: 16px;
+  font-weight: 800;
+  white-space: nowrap;
+  color: #14101f;
+  background: #3dff7f;
+  border-radius: 999px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+.rune-tag[data-kind="surge"] {
+  background: #ffc81f;
+}
+
+/* The sound and music switches sit in a corner, above everything, on every screen. */
+#audio {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#audio button {
+  padding: 8px 13px;
+  background: rgba(19, 16, 33, 0.82);
+}
+
+/* Below this width the coaching bar reaches the corner, so the switches move up the left edge. */
+@media (max-width: 980px) {
+  #audio {
+    left: 8px;
+    bottom: auto;
+    top: 50%;
+  }
+}
+
+@media (max-width: 1100px) {
+  /* A panel reaches the edges of a window this narrow, so the switches step aside until the menu or the fight is back. */
+  #screen:not(.open):not(:empty) ~ #audio {
+    display: none;
+  }
+}

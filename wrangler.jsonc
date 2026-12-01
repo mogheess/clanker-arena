@@ -1,0 +1,36 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "champion-arena",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  // The game's own address. The domain must already be added to this Cloudflare account;
+  // Cloudflare then creates the DNS record and the certificate for it on deploy.
+  "routes": [
+    { "pattern": "clankerarena.xyz", "custom_domain": true },
+    // The www address serves the same page, which sends the browser on to the bare domain (see index.html).
+    { "pattern": "www.clankerarena.xyz", "custom_domain": true }
+  ],
+  // One address only. Champions are saved per address in the browser, so a second one would split them.
+  // Set this to true to bring back champion-arena.<account>.workers.dev.
+  "workers_dev": false,
+  "preview_urls": false,
+  // The built site (npm run build) is served as static files; only /api/* reaches the Worker.
+  "assets": {
+    "directory": "./dist/",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  // One Durable Object per room runs the fight. SQLite-backed classes are the kind the free plan allows.
+  // A second, single object is the queue for random matches; it sleeps while players wait.
+  "durable_objects": {
+    "bindings": [
+      { "name": "ROOMS", "class_name": "RoomDO" },
+      { "name": "QUEUE", "class_name": "QueueDO" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["RoomDO"] },
+    { "tag": "v2", "new_sqlite_classes": ["QueueDO"] }
+  ]
+}
