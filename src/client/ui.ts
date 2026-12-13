@@ -132,13 +132,6 @@ export function createUi(app: App, root: HTMLElement) {
       // The whole command is shown, never cut short: people should see what they are about to run.
       h("code", { className: "command whole" }, app.connectCommand(useCodex)),
       h("div", { className: "row" }, copyButton("Copy", app.connectCommand(useCodex))),
-      // Right where people decide whether to run it: what it runs is open for anyone to read.
-      h(
-        "div",
-        { className: "row trust" },
-        h("div", { className: "grow" }, h("b", {}, "Open source. "), "What this runs is a short, readable program, and every line of it is public on GitHub."),
-        button("Read the code", () => openSource("/tree/main/src/connector"), "ghost"),
-      ),
       button(showWhy ? "Hide details" : "What does this do?", () => {
         showWhy = !showWhy;
         render(true);
@@ -147,6 +140,8 @@ export function createUi(app: App, root: HTMLElement) {
         ? h(
             "ul",
             {},
+            // First thing in the answer: what it runs is open for anyone to read.
+            h("li", {}, h("b", {}, "It is open source. "), "Every line it runs is public on GitHub. ", button("Read the code", () => openSource("/tree/main/src/connector"), "link")),
             app.lobby?.folder ? null : h("li", {}, "Downloads one file from this site, clanker-connect.mjs, into the folder your terminal is in, and runs it with Node. It is about 570 lines of plain text with nothing else bundled in: open it to read what it does."),
             h("li", {}, `Starts your own ${useCodex ? "Codex" : "Claude Code"} with its tools off. It cannot read files, run commands or browse.`),
             h("li", {}, "In: a short report of the fight. Out: one order, and the designs you ask for."),

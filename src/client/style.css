@@ -724,19 +724,6 @@ code.command {
   border-radius: 14px;
 }
 
-/* The open-source note beside the connect command. */
-.connect .trust {
-  padding: 12px 14px;
-  line-height: 1.45;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-}
-
-.connect .trust .grow {
-  min-width: 220px;
-}
-
 .connect ul {
   margin: 0;
   padding-left: 20px;
