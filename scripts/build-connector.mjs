@@ -28,6 +28,7 @@ await build({
       "// already installed and signed in on this computer for one order. It starts that program with its tools",
       "// switched off, so it cannot read files, run commands or browse. This file never reads, stores or sends",
       "// any login, key or token. It has no dependencies: every line it runs is in this file.",
+      "// Source, with history: https://github.com/mogheess/clanker-arena/tree/main/src/connector",
     ].join("\n"),
   },
   logLevel: "warning",

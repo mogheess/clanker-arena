@@ -23,6 +23,10 @@ function h<K extends keyof HTMLElementTagNameMap>(tag: K, props: Record<string, 
   return element;
 }
 
+/** Where the game's code can be read. */
+const SOURCE = "https://github.com/mogheess/clanker-arena";
+const openSource = (path = "") => window.open(SOURCE + path, "_blank", "noopener,noreferrer");
+
 const button = (label: string, onclick: () => void, className = "", disabled = false) => h("button", { type: "button", className, onclick, disabled }, label);
 const words = (text: string) => text.replace(/_/g, " ");
 const describe = (ability: Ability) => describeAbility(ability).replace(/^[^:]+: /, "");
@@ -128,6 +132,13 @@ export function createUi(app: App, root: HTMLElement) {
       // The whole command is shown, never cut short: people should see what they are about to run.
       h("code", { className: "command whole" }, app.connectCommand(useCodex)),
       h("div", { className: "row" }, copyButton("Copy", app.connectCommand(useCodex))),
+      // Right where people decide whether to run it: what it runs is open for anyone to read.
+      h(
+        "div",
+        { className: "row trust" },
+        h("div", { className: "grow" }, h("b", {}, "Open source. "), "What this runs is a short, readable program, and every line of it is public on GitHub."),
+        button("Read the code", () => openSource("/tree/main/src/connector"), "ghost"),
+      ),
       button(showWhy ? "Hide details" : "What does this do?", () => {
         showWhy = !showWhy;
         render(true);
@@ -208,7 +219,7 @@ export function createUi(app: App, root: HTMLElement) {
     return h(
       "div",
       { className: "home" },
-      h("div", { className: "home-top" }, h("h1", {}, "Clanker Arena"), h("div", { className: "row" }, button(aiConnected() ? "AI connected" : "Connect your AI", () => openAi("menu"), aiConnected() ? "ghost ai-on" : "ghost ai-off"), button("Replays", () => app.go("replays"), "ghost"), button("How it works", () => app.go("help"), "ghost"))),
+      h("div", { className: "home-top" }, h("h1", {}, "Clanker Arena"), h("div", { className: "row" }, button(aiConnected() ? "AI connected" : "Connect your AI", () => openAi("menu"), aiConnected() ? "ghost ai-on" : "ghost ai-off"), button("Replays", () => app.go("replays"), "ghost"), button("How it works", () => app.go("help"), "ghost"), button("GitHub", () => openSource(), "ghost"))),
       h("div", { className: "home-hero" }, canvas, h("div", { className: "nameplate", style: { "--seat": mine.look.glow } }, mine.name), button("Customize", () => customize(store.data.activeId, "menu"), "ghost")),
       h(
         "div",
@@ -643,6 +654,7 @@ export function createUi(app: App, root: HTMLElement) {
       line("You design", "Describe looks and spells in words. Every spell fits one point budget."),
       line("It learns", "After a match, keep the lessons and reflexes you like."),
       line("It stays yours", "Everything is saved in this browser. No Claude login, ever."),
+      line("It is open", "All of the code is public on GitHub. Read it, or build your own game on it."),
     );
   }
 

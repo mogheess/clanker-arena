@@ -334,6 +334,9 @@ function connect(): void {
   // A failed connection also ends in "close", which is where it is handled.
   opened.addEventListener("error", () => {});
 }
+// Said first, before anything else happens, so whoever ran this knows what it is and where to check it.
+console.log(`${tag} Clanker Arena connector. Open source: https://github.com/mogheess/clanker-arena/tree/main/src/connector`);
+console.log(`${tag} Your ${useCodex ? "Codex" : "Claude Code"} runs here with its tools switched off: no files, no shell, no web. Ctrl+C stops it.`);
 connect();
 
 for (const signal of ["SIGINT", "SIGTERM"] as const) {
